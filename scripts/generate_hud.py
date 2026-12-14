@@ -253,7 +253,7 @@ def build_header_svg() -> str:
     MOHAND SHERIEF
   </text>
   <text x="832" y="78" text-anchor="end" fill="{TEXT_MUTED}" font-family="monospace" font-size="12">
-    COMP & SYS ENG // ALEXANDRIA UNIV
+    COMP &amp; SYS ENG // ALEXANDRIA UNIV
   </text>
 
   <!-- Core Pillars -->
@@ -261,7 +261,7 @@ def build_header_svg() -> str:
     > LOW LEVEL SYSTEMS  //  SOFTWARE ARCHITECTURE
   </text>
   <text x="28" y="136" fill="{VIOLET}" font-family="monospace" font-size="14" font-weight="700">
-    > AI & INFERENCE ENGINEERING  //  SYSTEMS TINKERER
+    > AI &amp; INFERENCE ENGINEERING  //  SYSTEMS TINKERER
   </text>
 
   <!-- Bottom Telemetry Strip -->
@@ -271,7 +271,7 @@ def build_header_svg() -> str:
     <tspan fill="{BORDER}">  |  </tspan>
     CRAFT: <tspan fill="{VIOLET}">INTENTIONAL CODE</tspan>
     <tspan fill="{BORDER}">  |  </tspan>
-    STATE: <tspan fill="{COPPER}">ALWAYS EXPLORING & BUILDING</tspan>
+    STATE: <tspan fill="{COPPER}">ALWAYS EXPLORING &amp; BUILDING</tspan>
   </text>
 </svg>
 """
@@ -362,7 +362,7 @@ def build_system_hud_svg(data: dict) -> str:
   <!-- Left Panel: Streak, Contributions, Rank & Activity -->
   <rect x="24" y="42" width="402" height="{langs_panel_height}" rx="8" fill="{BG_CANVAS}" stroke="{BORDER}" stroke-width="1" />
   <text x="40" y="64" fill="{COPPER}" font-family="monospace" font-size="12" font-weight="700">
-    [STREAK & CONTRIBUTION LOGS]
+    [STREAK &amp; CONTRIBUTION LOGS]
   </text>
 
   <text x="40" y="96" fill="{TEXT_MUTED}" font-family="monospace" font-size="11.5">CURRENT STREAK</text>
