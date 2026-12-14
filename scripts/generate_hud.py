@@ -7,7 +7,6 @@ import datetime as dt
 import html
 import json
 import os
-import urllib.error
 import urllib.request
 from pathlib import Path
 
@@ -45,7 +44,7 @@ def github_graphql(query: str, variables: dict[str, object]) -> dict:
         headers["Authorization"] = f"Bearer {TOKEN}"
 
     req = urllib.request.Request(url, data=payload, headers=headers, method="POST")
-    with urllib.request.urlopen(req, timeout=20) as resp:
+    with urllib.request.urlopen(req, timeout=25) as resp:
         data = json.loads(resp.read().decode("utf-8"))
     if "errors" in data and data["errors"]:
         raise RuntimeError(f"GraphQL error: {data['errors']}")
@@ -84,6 +83,22 @@ def compute_streaks(days: list[dict]) -> tuple[int, int, int]:
     return current, longest, active_days
 
 
+def compute_rank(total_contributions: int, total_prs: int, total_issues: int, streak: int) -> str:
+    # Weighted activity score across contributions, PRs, issues, and consistency streak
+    score = total_contributions + (total_prs * 5) + (total_issues * 3) + (streak * 4)
+    if score >= 2500:
+        return "S"
+    if score >= 1500:
+        return "A+"
+    if score >= 900:
+        return "A"
+    if score >= 450:
+        return "B+"
+    if score >= 200:
+        return "B"
+    return "C"
+
+
 def fetch_telemetry() -> dict:
     now_utc = dt.datetime.now(dt.timezone.utc)
     from_iso = (now_utc - dt.timedelta(days=365)).strftime("%Y-%m-%dT00:00:00Z")
@@ -93,6 +108,9 @@ def fetch_telemetry() -> dict:
     query($login: String!, $from: DateTime!, $to: DateTime!) {
       user(login: $login) {
         contributionsCollection(from: $from, to: $to) {
+          totalCommitContributions
+          totalPullRequestContributions
+          totalIssueContributions
           contributionCalendar {
             totalContributions
             weeks {
@@ -103,8 +121,14 @@ def fetch_telemetry() -> dict:
             }
           }
         }
+        pullRequests(first: 1) {
+          totalCount
+        }
+        issues(first: 1) {
+          totalCount
+        }
         repositories(
-          first: 50
+          first: 100
           ownerAffiliations: OWNER
           privacy: PUBLIC
           orderBy: { field: PUSHED_AT, direction: DESC }
@@ -112,7 +136,7 @@ def fetch_telemetry() -> dict:
           totalCount
           nodes {
             stargazerCount
-            languages(first: 8, orderBy: { field: SIZE, direction: DESC }) {
+            languages(first: 25, orderBy: { field: SIZE, direction: DESC }) {
               edges {
                 size
                 node {
@@ -133,8 +157,15 @@ def fetch_telemetry() -> dict:
         data = {}
 
     user = data.get("user") or {}
-    calendar = user.get("contributionsCollection", {}).get("contributionCalendar", {})
+    contrib = user.get("contributionsCollection", {})
+    calendar = contrib.get("contributionCalendar", {})
     total_contributions = int(calendar.get("totalContributions", 0))
+
+    commits_365 = int(contrib.get("totalCommitContributions", 0))
+    prs_365 = int(contrib.get("totalPullRequestContributions", 0))
+    issues_365 = int(contrib.get("totalIssueContributions", 0))
+    total_prs = int((user.get("pullRequests") or {}).get("totalCount", prs_365))
+    total_issues = int((user.get("issues") or {}).get("totalCount", issues_365))
 
     all_days: list[dict] = []
     for week in calendar.get("weeks", []):
@@ -165,88 +196,100 @@ def fetch_telemetry() -> dict:
                 lang_bytes[name] = lang_bytes.get(name, 0) + size
 
     total_bytes = sum(lang_bytes.values())
-    top_langs: list[tuple[str, float]] = []
+    all_langs: list[tuple[str, float]] = []
     if total_bytes > 0:
-        ranked = sorted(lang_bytes.items(), key=lambda kv: kv[1], reverse=True)[:4]
-        top_langs = [(name, (size / total_bytes) * 100.0) for name, size in ranked]
+        ranked = sorted(lang_bytes.items(), key=lambda kv: kv[1], reverse=True)
+        all_langs = [(name, (size / total_bytes) * 100.0) for name, size in ranked]
+
+    rank = compute_rank(total_contributions, total_prs, total_issues, current_streak)
 
     return {
         "total_contributions": total_contributions,
+        "commits_365": commits_365,
+        "total_prs": max(total_prs, prs_365),
+        "total_issues": max(total_issues, issues_365),
         "current_streak": current_streak,
         "longest_streak": longest_streak,
         "active_days": active_days,
         "last_30": last_30,
         "public_repos": public_repo_count,
         "total_stars": total_stars,
-        "top_langs": top_langs,
-        "synced_utc": now_utc.strftime("%Y-%m-%d %H:%M UTC"),
+        "all_langs": all_langs,
+        "rank": rank,
     }
 
 
 def build_header_svg() -> str:
     return f"""<svg xmlns="http://www.w3.org/2000/svg" width="860" height="196" viewBox="0 0 860 196" role="img" aria-label="Mohand Sherief Terminal Header">
-      <defs>
-        <linearGradient id="hdrBg" x1="0%" y1="0%" x2="100%" y2="100%">
-          <stop offset="0%" stop-color="{BG_CANVAS}" />
-          <stop offset="100%" stop-color="{BG_PANEL}" />
-        </linearGradient>
-        <linearGradient id="topAccent" x1="0%" y1="0%" x2="100%" y2="0%">
-          <stop offset="0%" stop-color="{VIOLET}" />
-          <stop offset="55%" stop-color="{COPPER}" />
-          <stop offset="100%" stop-color="{BRONZE}" />
-        </linearGradient>
-      </defs>
-    
-      <rect x="1" y="1" width="858" height="194" rx="10" fill="url(#hdrBg)" stroke="{BORDER}" stroke-width="1.5" />
-      <rect x="1" y="1" width="858" height="3" rx="2" fill="url(#topAccent)" />
-    
-      <!-- Top TUI Bar -->
-      <rect x="16" y="14" width="828" height="28" rx="6" fill="{BG_CANVAS}" stroke="{BORDER}" stroke-width="1" />
-      <circle cx="32" cy="28" r="4.5" fill="{COPPER}" />
-      <circle cx="47" cy="28" r="4.5" fill="{VIOLET}" />
-      <circle cx="62" cy="28" r="4.5" fill="{EMERALD}" />
-      <text x="80" y="32" fill="{TEXT_MUTED}" font-family="monospace" font-size="12">
-        {esc(USERNAME)}@alexandria-eng:~/profile — [SYSTEM ONLINE]
-      </text>
-      <text x="832" y="32" text-anchor="end" fill="{VIOLET}" font-family="monospace" font-size="11" font-weight="700">
-        TUI HUD
-      </text>
-    
-      <!-- Identity -->
-      <text x="28" y="80" fill="{TEXT_PRIMARY}" font-family="monospace" font-size="28" font-weight="700" letter-spacing="1">
-        MOHAND SHERIEF
-      </text>
-      <text x="832" y="78" text-anchor="end" fill="{TEXT_MUTED}" font-family="monospace" font-size="12">
-        COMP & SYS ENG // ALEXANDRIA UNIV
-      </text>
-    
-      <!-- Core Pillars -->
-      <text x="28" y="114" fill="{COPPER}" font-family="monospace" font-size="14" font-weight="700">
-        > LOW LEVEL SYSTEMS  //  SOFTWARE ARCHITECTURE
-      </text>
-      <text x="28" y="136" fill="{VIOLET}" font-family="monospace" font-size="14" font-weight="700">
-        > AI & INFERENCE ENGINEERING  //  SYSTEMS TINKERER
-      </text>
-    
-      <!-- Bottom Telemetry Strip -->
-      <line x1="24" y1="156" x2="836" y2="156" stroke="{BORDER}" stroke-width="1" stroke-dasharray="4 4" />
-      <text x="28" y="177" fill="{TEXT_MUTED}" font-family="monospace" font-size="11.5">
-        FOCUS: <tspan fill="{TEXT_PRIMARY}">BARE-METAL -> AI</tspan>
-        <tspan fill="{BORDER}">  |  </tspan>
-        CRAFT: <tspan fill="{VIOLET}">INTENTIONAL CODE</tspan>
-        <tspan fill="{BORDER}">  |  </tspan>
-        STATE: <tspan fill="{COPPER}">ALWAYS EXPLORING & BUILDING</tspan>
-      </text>
-    </svg>
-    """
+  <defs>
+    <linearGradient id="hdrBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="{BG_CANVAS}" />
+      <stop offset="100%" stop-color="{BG_PANEL}" />
+    </linearGradient>
+    <linearGradient id="topAccent" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="{VIOLET}" />
+      <stop offset="55%" stop-color="{COPPER}" />
+      <stop offset="100%" stop-color="{BRONZE}" />
+    </linearGradient>
+  </defs>
+
+  <rect x="1" y="1" width="858" height="194" rx="10" fill="url(#hdrBg)" stroke="{BORDER}" stroke-width="1.5" />
+  <rect x="1" y="1" width="858" height="3" rx="2" fill="url(#topAccent)" />
+
+  <!-- Top TUI Bar -->
+  <rect x="16" y="14" width="828" height="28" rx="6" fill="{BG_CANVAS}" stroke="{BORDER}" stroke-width="1" />
+  <circle cx="32" cy="28" r="4.5" fill="{COPPER}" />
+  <circle cx="47" cy="28" r="4.5" fill="{VIOLET}" />
+  <circle cx="62" cy="28" r="4.5" fill="{EMERALD}" />
+  <text x="80" y="32" fill="{TEXT_MUTED}" font-family="monospace" font-size="12">
+    {esc(USERNAME)}@alexandria-eng:~/profile — [SYSTEM ONLINE]
+  </text>
+  <text x="832" y="32" text-anchor="end" fill="{VIOLET}" font-family="monospace" font-size="11" font-weight="700">
+    TUI HUD
+  </text>
+
+  <!-- Identity -->
+  <text x="28" y="80" fill="{TEXT_PRIMARY}" font-family="monospace" font-size="28" font-weight="700" letter-spacing="1">
+    MOHAND SHERIEF
+  </text>
+  <text x="832" y="78" text-anchor="end" fill="{TEXT_MUTED}" font-family="monospace" font-size="12">
+    COMP & SYS ENG // ALEXANDRIA UNIV
+  </text>
+
+  <!-- Core Pillars -->
+  <text x="28" y="114" fill="{COPPER}" font-family="monospace" font-size="14" font-weight="700">
+    > LOW LEVEL SYSTEMS  //  SOFTWARE ARCHITECTURE
+  </text>
+  <text x="28" y="136" fill="{VIOLET}" font-family="monospace" font-size="14" font-weight="700">
+    > AI & INFERENCE ENGINEERING  //  SYSTEMS TINKERER
+  </text>
+
+  <!-- Bottom Telemetry Strip -->
+  <line x1="24" y1="156" x2="836" y2="156" stroke="{BORDER}" stroke-width="1" stroke-dasharray="4 4" />
+  <text x="28" y="177" fill="{TEXT_MUTED}" font-family="monospace" font-size="11.5">
+    FOCUS: <tspan fill="{TEXT_PRIMARY}">BARE-METAL -> AI</tspan>
+    <tspan fill="{BORDER}">  |  </tspan>
+    CRAFT: <tspan fill="{VIOLET}">INTENTIONAL CODE</tspan>
+    <tspan fill="{BORDER}">  |  </tspan>
+    STATE: <tspan fill="{COPPER}">ALWAYS EXPLORING & BUILDING</tspan>
+  </text>
+</svg>
+"""
 
 
 def build_system_hud_svg(data: dict) -> str:
     counts_30 = [d["contributionCount"] for d in data["last_30"]]
     max_val = max(max(counts_30), 1)
+    langs = data["all_langs"]
+    row_step = 32
+    langs_panel_height = max(248, 52 + max(len(langs), 1) * row_step)
+    top_section_bottom = 42 + langs_panel_height
 
+    wave_panel_y = top_section_bottom + 12
+    wave_panel_h = 62
+    gy0 = float(wave_panel_y + 24)
+    gy1 = float(wave_panel_y + 52)
     gx0, gx1 = 44.0, 816.0
-    gy0, gy1 = 318.0, 346.0
     n_pts = max(len(counts_30) - 1, 1)
 
     points: list[tuple[float, float]] = []
@@ -263,32 +306,34 @@ def build_system_hud_svg(data: dict) -> str:
         + f" {gx1},{gy1}"
     )
 
+    footer_y = wave_panel_y + wave_panel_h + 20
+    total_h = footer_y + 14
+
     lang_colors = [VIOLET, COPPER, EMERALD, BRONZE]
     lang_rows_svg = []
-    langs = data["top_langs"][:4]
     max_pct = max((pct for _, pct in langs), default=1.0) or 1.0
 
     if not langs:
         lang_rows_svg.append(
-            f'<text x="456" y="112" fill="{TEXT_MUTED}" font-family="monospace" font-size="12">No public language data available</text>'
+            f'  <text x="456" y="104" fill="{TEXT_MUTED}" font-family="monospace" font-size="12">No public language data available</text>'
         )
     else:
         for idx, (name, pct) in enumerate(langs):
-            y_top = 92 + idx * 38
+            y_top = 84 + idx * row_step
             rel_ratio = pct / max_pct
-            bar_w = max(14.0, min(360.0, rel_ratio * 360.0))
+            bar_w = max(12.0, min(360.0, rel_ratio * 360.0))
             color = lang_colors[idx % len(lang_colors)]
             lang_rows_svg.append(
-                f"""  <text x="456" y="{y_top + 11}" fill="{TEXT_PRIMARY}" font-family="monospace" font-size="12">{esc(name)}</text>
-  <text x="816" y="{y_top + 11}" text-anchor="end" fill="{TEXT_MUTED}" font-family="monospace" font-size="11.5">{pct:.1f}%</text>
-  <rect x="456" y="{y_top + 16}" width="360" height="7" rx="3.5" fill="{BG_BAR_TRACK}" />
-  <rect x="456" y="{y_top + 16}" width="{bar_w:.1f}" height="7" rx="3.5" fill="{color}" />"""
+                f"""  <text x="456" y="{y_top + 10}" fill="{TEXT_PRIMARY}" font-family="monospace" font-size="11.5">{esc(name)}</text>
+  <text x="816" y="{y_top + 10}" text-anchor="end" fill="{TEXT_MUTED}" font-family="monospace" font-size="11">{pct:.1f}%</text>
+  <rect x="456" y="{y_top + 15}" width="360" height="6" rx="3" fill="{BG_BAR_TRACK}" />
+  <rect x="456" y="{y_top + 15}" width="{bar_w:.1f}" height="6" rx="3" fill="{color}" />"""
             )
 
     langs_block = "\n".join(lang_rows_svg)
     sum_30 = sum(counts_30)
 
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="860" height="390" viewBox="0 0 860 390" role="img" aria-label="System Telemetry HUD">
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="860" height="{total_h}" viewBox="0 0 860 {total_h}" role="img" aria-label="System Telemetry HUD">
   <defs>
     <linearGradient id="hudBg" x1="0%" y1="0%" x2="100%" y2="100%">
       <stop offset="0%" stop-color="{BG_CANVAS}" />
@@ -307,17 +352,17 @@ def build_system_hud_svg(data: dict) -> str:
   </defs>
 
   <!-- Outer Frame -->
-  <rect x="1" y="1" width="858" height="388" rx="10" fill="url(#hudBg)" stroke="{BORDER}" stroke-width="1.5" />
+  <rect x="1" y="1" width="858" height="{total_h - 2}" rx="10" fill="url(#hudBg)" stroke="{BORDER}" stroke-width="1.5" />
 
   <!-- Top HUD Header -->
   <text x="24" y="28" fill="{VIOLET}" font-family="monospace" font-size="13" font-weight="700">
     [SYSTEM TELEMETRY HUD // {esc(USERNAME)}]
   </text>
 
-  <!-- Top-Left: Streak & Contribution Metrics -->
-  <rect x="24" y="42" width="402" height="242" rx="8" fill="{BG_CANVAS}" stroke="{BORDER}" stroke-width="1" />
+  <!-- Left Panel: Streak, Contributions, Rank & Activity -->
+  <rect x="24" y="42" width="402" height="{langs_panel_height}" rx="8" fill="{BG_CANVAS}" stroke="{BORDER}" stroke-width="1" />
   <text x="40" y="64" fill="{COPPER}" font-family="monospace" font-size="12" font-weight="700">
-    [STREAK &amp; CONTRIBUTION LOGS]
+    [STREAK & CONTRIBUTION LOGS]
   </text>
 
   <text x="40" y="96" fill="{TEXT_MUTED}" font-family="monospace" font-size="11.5">CURRENT STREAK</text>
@@ -328,38 +373,43 @@ def build_system_hud_svg(data: dict) -> str:
 
   <line x1="40" y1="140" x2="410" y2="140" stroke="{BORDER}" stroke-width="1" />
 
-  <text x="40" y="168" fill="{TEXT_MUTED}" font-family="monospace" font-size="11.5">CONTRIBUTIONS (365D, INCL. PRIVATE)</text>
+  <text x="40" y="168" fill="{TEXT_MUTED}" font-family="monospace" font-size="11.5">CONTRIBUTIONS</text>
   <text x="40" y="194" fill="{TEXT_PRIMARY}" font-family="monospace" font-size="20" font-weight="700">{data["total_contributions"]}</text>
 
-  <text x="225" y="168" fill="{TEXT_MUTED}" font-family="monospace" font-size="11.5">ACTIVE DAYS (365D)</text>
-  <text x="225" y="194" fill="{EMERALD}" font-family="monospace" font-size="20" font-weight="700">{data["active_days"]}d</text>
+  <text x="225" y="168" fill="{TEXT_MUTED}" font-family="monospace" font-size="11.5">RANK</text>
+  <text x="225" y="194" fill="{COPPER}" font-family="monospace" font-size="20" font-weight="700">{esc(data["rank"])}</text>
 
   <line x1="40" y1="214" x2="410" y2="214" stroke="{BORDER}" stroke-width="1" stroke-dasharray="3 3" />
-  <text x="40" y="236" fill="{TEXT_MUTED}" font-family="monospace" font-size="11">
-    PUBLIC REPOS: <tspan fill="{TEXT_PRIMARY}">{data["public_repos"]}</tspan>
+
+  <text x="40" y="238" fill="{TEXT_MUTED}" font-family="monospace" font-size="11">
+    COMMITS: <tspan fill="{TEXT_PRIMARY}">{data["commits_365"]}</tspan>
+    <tspan fill="{BORDER}">  |  </tspan>
+    PRS: <tspan fill="{VIOLET}">{data["total_prs"]}</tspan>
+    <tspan fill="{BORDER}">  |  </tspan>
+    ISSUES: <tspan fill="{EMERALD}">{data["total_issues"]}</tspan>
+  </text>
+
+  <text x="40" y="262" fill="{TEXT_MUTED}" font-family="monospace" font-size="11">
+    ACTIVE DAYS: <tspan fill="{EMERALD}">{data["active_days"]}d</tspan>
+    <tspan fill="{BORDER}">  |  </tspan>
+    REPOS: <tspan fill="{TEXT_PRIMARY}">{data["public_repos"]}</tspan>
     <tspan fill="{BORDER}">  |  </tspan>
     STARS: <tspan fill="{COPPER}">{data["total_stars"]}</tspan>
     <tspan fill="{BORDER}">  |  </tspan>
-    30D: <tspan fill="{EMERALD}">{sum_30}</tspan>
-  </text>
-  <text x="40" y="256" fill="{TEXT_MUTED}" font-family="monospace" font-size="10.5">
-    PRIVACY: AGGREGATE COUNTS ONLY (PRIVATE REPO NAMES HIDDEN)
+    30D: <tspan fill="{TEXT_PRIMARY}">{sum_30}</tspan>
   </text>
 
-  <!-- Top-Right: Top Languages Progress Bars -->
-  <rect x="438" y="42" width="398" height="242" rx="8" fill="{BG_CANVAS}" stroke="{BORDER}" stroke-width="1" />
+  <!-- Right Panel: All Languages Progress Bars -->
+  <rect x="438" y="42" width="398" height="{langs_panel_height}" rx="8" fill="{BG_CANVAS}" stroke="{BORDER}" stroke-width="1" />
   <text x="456" y="64" fill="{VIOLET}" font-family="monospace" font-size="12" font-weight="700">
-    [TOP LANGUAGES // PUBLIC REPOS]
+    [LANGUAGES BREAKDOWN // {len(langs)}]
   </text>
 {langs_block}
 
   <!-- Bottom Wide Panel: 30-Day Activity Line Graph with Soft Green Shadow -->
-  <rect x="24" y="294" width="812" height="62" rx="8" fill="{BG_CANVAS}" stroke="{BORDER}" stroke-width="1" />
-  <text x="40" y="311" fill="{EMERALD}" font-family="monospace" font-size="11" font-weight="700">
+  <rect x="24" y="{wave_panel_y}" width="812" height="{wave_panel_h}" rx="8" fill="{BG_CANVAS}" stroke="{BORDER}" stroke-width="1" />
+  <text x="40" y="{wave_panel_y + 17}" fill="{EMERALD}" font-family="monospace" font-size="11" font-weight="700">
     30-DAY ACTIVITY WAVEFORM (PEAK: {max_val}/DAY)
-  </text>
-  <text x="820" y="311" text-anchor="end" fill="{TEXT_MUTED}" font-family="monospace" font-size="10.5">
-    SYNC: {esc(data["synced_utc"])}
   </text>
 
   <g>
@@ -368,7 +418,7 @@ def build_system_hud_svg(data: dict) -> str:
   </g>
 
   <!-- Bottom Footer -->
-  <text x="24" y="375" fill="{VIOLET}" font-family="monospace" font-size="11.5" font-weight="700">
+  <text x="24" y="{footer_y}" fill="{VIOLET}" font-family="monospace" font-size="11.5" font-weight="700">
     [MOHANDSHERIEF82 // TELEMETRY SUBSYSTEM]
   </text>
 </svg>
@@ -385,7 +435,7 @@ def main() -> None:
     (OUTPUT_DIR / "system-hud.svg").write_text(hud_svg, encoding="utf-8")
     print(
         f"Generated SVGs successfully: total_contributions={data['total_contributions']}, "
-        f"current_streak={data['current_streak']}d, langs={len(data['top_langs'])}"
+        f"rank={data['rank']}, langs={len(data['all_langs'])}"
     )
 
 
