@@ -1,55 +1,54 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="860" height="196" viewBox="0 0 860 196" role="img" aria-label="Mohand Sherief Terminal Header">
-      <defs>
-        <linearGradient id="hdrBg" x1="0%" y1="0%" x2="100%" y2="100%">
-          <stop offset="0%" stop-color="#0B1021" />
-          <stop offset="100%" stop-color="#121933" />
-        </linearGradient>
-        <linearGradient id="topAccent" x1="0%" y1="0%" x2="100%" y2="0%">
-          <stop offset="0%" stop-color="#A78BFA" />
-          <stop offset="55%" stop-color="#D98A4E" />
-          <stop offset="100%" stop-color="#B87333" />
-        </linearGradient>
-      </defs>
-    
-      <rect x="1" y="1" width="858" height="194" rx="10" fill="url(#hdrBg)" stroke="#253058" stroke-width="1.5" />
-      <rect x="1" y="1" width="858" height="3" rx="2" fill="url(#topAccent)" />
-    
-      <!-- Top TUI Bar -->
-      <rect x="16" y="14" width="828" height="28" rx="6" fill="#0B1021" stroke="#253058" stroke-width="1" />
-      <circle cx="32" cy="28" r="4.5" fill="#D98A4E" />
-      <circle cx="47" cy="28" r="4.5" fill="#A78BFA" />
-      <circle cx="62" cy="28" r="4.5" fill="#34D399" />
-      <text x="80" y="32" fill="#94A0C4" font-family="monospace" font-size="12">
-        mohandsherief82@alexandria-eng:~/profile — [SYSTEM ONLINE]
-      </text>
-      <text x="832" y="32" text-anchor="end" fill="#A78BFA" font-family="monospace" font-size="11" font-weight="700">
-        TUI HUD
-      </text>
-    
-      <!-- Identity -->
-      <text x="28" y="80" fill="#E8ECF8" font-family="monospace" font-size="28" font-weight="700" letter-spacing="1">
-        MOHAND SHERIEF
-      </text>
-      <text x="832" y="78" text-anchor="end" fill="#94A0C4" font-family="monospace" font-size="12">
-        COMP & SYS ENG // ALEXANDRIA UNIV
-      </text>
-    
-      <!-- Core Pillars -->
-      <text x="28" y="114" fill="#D98A4E" font-family="monospace" font-size="14" font-weight="700">
-        > LOW LEVEL SYSTEMS  //  SOFTWARE ARCHITECTURE
-      </text>
-      <text x="28" y="136" fill="#A78BFA" font-family="monospace" font-size="14" font-weight="700">
-        > AI & INFERENCE ENGINEERING  //  SYSTEMS TINKERER
-      </text>
-    
-      <!-- Bottom Telemetry Strip -->
-      <line x1="24" y1="156" x2="836" y2="156" stroke="#253058" stroke-width="1" stroke-dasharray="4 4" />
-      <text x="28" y="177" fill="#94A0C4" font-family="monospace" font-size="11.5">
-        FOCUS: <tspan fill="#E8ECF8">BARE-METAL -> AI</tspan>
-        <tspan fill="#253058">  |  </tspan>
-        CRAFT: <tspan fill="#A78BFA">INTENTIONAL CODE</tspan>
-        <tspan fill="#253058">  |  </tspan>
-        STATE: <tspan fill="#D98A4E">ALWAYS EXPLORING & BUILDING</tspan>
-      </text>
-    </svg>
-    
+  <defs>
+    <linearGradient id="hdrBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0B1021" />
+      <stop offset="100%" stop-color="#121933" />
+    </linearGradient>
+    <linearGradient id="topAccent" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#A78BFA" />
+      <stop offset="55%" stop-color="#D98A4E" />
+      <stop offset="100%" stop-color="#B87333" />
+    </linearGradient>
+  </defs>
+
+  <rect x="1" y="1" width="858" height="194" rx="10" fill="url(#hdrBg)" stroke="#253058" stroke-width="1.5" />
+  <rect x="1" y="1" width="858" height="3" rx="2" fill="url(#topAccent)" />
+
+  
+  <rect x="16" y="14" width="828" height="28" rx="6" fill="#0B1021" stroke="#253058" stroke-width="1" />
+  <circle cx="32" cy="28" r="4.5" fill="#D98A4E" />
+  <circle cx="47" cy="28" r="4.5" fill="#A78BFA" />
+  <circle cx="62" cy="28" r="4.5" fill="#34D399" />
+  <text x="80" y="32" fill="#94A0C4" font-family="monospace" font-size="12">
+    mohandsherief82@alexandria-eng:~/profile — [SYSTEM ONLINE]
+  </text>
+  <text x="832" y="32" text-anchor="end" fill="#A78BFA" font-family="monospace" font-size="11" font-weight="700">
+    TUI HUD
+  </text>
+
+  
+  <text x="28" y="80" fill="#E8ECF8" font-family="monospace" font-size="28" font-weight="700" letter-spacing="1">
+    MOHAND SHERIEF
+  </text>
+  <text x="832" y="78" text-anchor="end" fill="#94A0C4" font-family="monospace" font-size="12">
+    COMP &amp; SYS ENG // ALEXANDRIA UNIV
+  </text>
+
+  
+  <text x="28" y="114" fill="#D98A4E" font-family="monospace" font-size="14" font-weight="700">
+    &gt; LOW LEVEL SYSTEMS  //  SOFTWARE ARCHITECTURE
+  </text>
+  <text x="28" y="136" fill="#A78BFA" font-family="monospace" font-size="14" font-weight="700">
+    &gt; AI &amp; INFERENCE ENGINEERING  //  SYSTEMS TINKERER
+  </text>
+
+  
+  <line x1="24" y1="156" x2="836" y2="156" stroke="#253058" stroke-width="1" stroke-dasharray="4 4" />
+  <text x="28" y="177" fill="#94A0C4" font-family="monospace" font-size="11.5">
+    FOCUS: <tspan fill="#E8ECF8">BARE-METAL -&gt; AI</tspan>
+    <tspan fill="#253058">  |  </tspan>
+    CRAFT: <tspan fill="#A78BFA">INTENTIONAL CODE</tspan>
+    <tspan fill="#253058">  |  </tspan>
+    STATE: <tspan fill="#D98A4E">ALWAYS EXPLORING &amp; BUILDING</tspan>
+  </text>
+</svg>
