@@ -1,0 +1,35 @@
+name: Update Profile TUI HUD
+
+on:
+  schedule:
+    - cron: "0 0 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  generate-hud:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7 #
+
+      - name: Set up Python
+        uses: actions/setup-python@v7 #
+        with:
+          python-version: "3.13" #
+
+      - name: Generate header and system HUD SVGs
+        env:
+          GITHUB_USERNAME: mohandsherief82
+          HUD_GITHUB_TOKEN: ${{ secrets.HUD_GITHUB_TOKEN }}
+        run: python scripts/generate_hud.py
+
+      - name: Commit updated SVG assets
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/header-hud.svg assets/system-hud.svg
+          git diff --staged --quiet || git commit -m "chore: update profile TUI HUD SVGs"
+          git push
