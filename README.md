@@ -1,12 +1,10 @@
-# Hi there, I'm Mohand Sherief <img src="https://raw.githubusercontent.com/Martin3188/Martin3188/main/assets/hand-wave.gif" width="35px" height="35px" align="center">
+<p align="center">
+  <img src="./assets/header-hud.svg" alt="Mohand Sherief Terminal Header" />
+</p>
 
 ### 🎓 Computer & Systems Engineering Student @ Alexandria University
 
-I am a second-year engineering student passionate about the synergy between **Low-Level Systems** and **Artificial Intelligence**. My work focuses on building high-performance architectures—ranging from **OS Development**, **Go Backend Systems**, and **Edge AI** to **Physical AI** and **Computer Vision**. I am a strong advocate for **Object-Oriented Programming (OOP)**, memory safety, and engineering clean, scalable code from the metal up.
-
-<p align="center">
-  <img src="https://readme-typing-svg.herokuapp.com?font=Fira+Code&weight=600&size=18&duration=3000&pause=1000&color=3670A0&center=true&vCenter=true&width=600&lines=Computer+%26+Systems+Engineering+Student;AI+Engineer+%2B+Software+Builder;Go+%7C+Rust+%7C+Python+%7C+Typescript+;Building+High-Performance+Intelligent+Architectures" alt="Typing SVG" />
-</p>
+Building from the metal up—from bootloaders and low-level systems to backend architecture and AI systems. I believe real innovation happens at the intersection of disciplines, driven by intentional, well-engineered code, continuous learning, and human judgment—using AI as a force multiplier rather than a crutch. Always exploring, always building—working toward mastering the full computing stack from low-level systems to intelligent systems.
 
 ---
 
@@ -14,15 +12,13 @@ I am a second-year engineering student passionate about the synergy between **Lo
 
 **Languages:**
 
-![](https://skillicons.dev/icons?i=py,go,rust,js,ts,cpp,c,java&perline=10)
+![](https://skillicons.dev/icons?i=py,go,rust,c,cpp,ts,java&perline=10)
 
-**Libraries & Core Tools:**
+**Systems, Backend & Applied AI:**
 
-![](https://skillicons.dev/icons?i=git,linux,fastapi,react,pytorch,opencv,matlab,postgresql,redis,md,cmake,qt,docker&perline=10)
+![](https://skillicons.dev/icons?i=linux,git,postgresql,redis,fastapi,cmake,react,pytorch&perline=10)
 
-![NumPy](https://img.shields.io/badge/numpy-%23013243.svg?style=for-the-badge&logo=numpy&logoColor=white)
-![Pandas](https://img.shields.io/badge/pandas-%23150458.svg?style=for-the-badge&logo=pandas&logoColor=white)
-![Podman](https://img.shields.io/badge/podman-%23892CA0.svg?style=for-the-badge&logo=podman&logoColor=white)
+![ONNX](https://img.shields.io/badge/ONNX-005CED?style=for-the-badge&logo=onnx&logoColor=white)
 
 ---
 
@@ -45,38 +41,25 @@ I am a second-year engineering student passionate about the synergy between **Lo
 > **Highlights:** Two-stage fine-tuning (0.8282 Macro F1), ONNX runtime inference, type-safe frontend API generation, and Dockerized Nginx reverse-proxy.
 >
 > **Tech:** PyTorch, FastAPI, ONNX, React, TypeScript, Docker, Nginx.
-> 
+>
 > [![View Project](https://img.shields.io/badge/View_Source-Click_Here-blue?style=flat-square&logo=github)](https://github.com/mohandsherief82/Human-Bone-Fracture)
 
 #### ♟️ [Chess Engine with Minimax](https://github.com/mohandsherief82/Chess)
 
-> A hybrid C/C++ engine utilizing a Minimax algorithm for AI decision-making. 
+> A hybrid C/C++ engine utilizing a Minimax algorithm for AI decision-making.
 >
 > **Highlights:** Efficient move generation in C, Object-Oriented GUI in C++ (Qt), and Observer pattern for state synchronization.
-> 
+>
 > **Tech:** C/C++, Qt.
 >
 > [![View Project](https://img.shields.io/badge/View_Source-Click_Here-blue?style=flat-square&logo=github)](https://github.com/mohandsherief82/Chess)
 
 ---
 
-### 🐍 Contribution Snake
+### 📊 System Telemetry & Activity
 
 <p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/mohandsherief82/mohandsherief82/output/github-contribution-grid-snake-dark.svg">
-    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/mohandsherief82/mohandsherief82/output/github-contribution-grid-snake.svg">
-    <img alt="GitHub Contribution Snake" src="https://raw.githubusercontent.com/mohandsherief82/mohandsherief82/output/github-contribution-grid-snake.svg">
-  </picture>
-</p>
-
----
-
-### 📊 GitHub Stats & Languages
-
-<p align="center">
-  <img src="./profile/stats.svg" alt="Mohand's GitHub stats" />
-  <img src="./profile/top-langs.svg" alt="Top Languages" />
+  <img src="./assets/system-hud.svg" alt="Mohand's System Telemetry HUD" />
 </p>
 
 ---
@@ -84,8 +67,8 @@ I am a second-year engineering student passionate about the synergy between **Lo
 ### 🌍 Open Source Journey
 
 I am currently looking for large-scale projects to contribute to. I believe in learning by doing and am passionate about improving documentation and testing for community tools.
-* **Interested in:** High-performance computing, AI tooling, and Linux utilities.
-* **Open to:** Documentation fixes, bug triaging, and unit testing.
+- **Interested in:** High-performance computing, AI tooling, and Linux utilities.
+- **Open to:** Documentation fixes, bug triaging, and unit testing.
 
 ---
 
@@ -94,6 +77,6 @@ I am currently looking for large-scale projects to contribute to. I believe in l
 
 ---
 
-### 📫 Connect with me: 
+### 📫 Connect with me:
 [![LinkedIn](https://skillicons.dev/icons?i=linkedin)](https://www.linkedin.com/in/mohand-sherief-bb4002374/)
 [![Gmail](https://skillicons.dev/icons?i=gmail)](mailto:mohandsherief5780@gmail.com)
