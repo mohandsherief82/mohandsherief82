@@ -75,8 +75,8 @@ I am a second-year engineering student passionate about the synergy between **Lo
 ### 📊 GitHub Stats & Languages
 
 <p align="center">
-  <img src="https://github-readme-stats-fast.vercel.app/api?username=mohandsherief82&show_icons=true&theme=tokyonight&hide_border=true" alt="Mohand's GitHub stats" />
-  <img src="https://github-readme-stats-fast.vercel.app/api/top-langs/?username=mohandsherief82&layout=compact&theme=tokyonight&hide_border=true" alt="Top Languages" />
+  <img src="./profile/stats.svg" alt="Mohand's GitHub stats" />
+  <img src="./profile/top-langs.svg" alt="Top Languages" />
 </p>
 
 ---
