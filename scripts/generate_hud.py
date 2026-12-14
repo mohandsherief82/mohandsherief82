@@ -245,7 +245,6 @@ def build_system_hud_svg(data: dict) -> str:
     counts_30 = [d["contributionCount"] for d in data["last_30"]]
     max_val = max(max(counts_30), 1)
 
-    # Mapped directly onto bottom graph box: x in [44, 816], y in [318, 346]
     gx0, gx1 = 44.0, 816.0
     gy0, gy1 = 318.0, 346.0
     n_pts = max(len(counts_30) - 1, 1)
@@ -259,14 +258,16 @@ def build_system_hud_svg(data: dict) -> str:
 
     line_coords = " ".join(f"{x},{y}" for x, y in points)
     area_coords = (
-            f"{gx0},{gy1} "
-            + " ".join(f"{x},{y}" for x, y in points)
-            + f" {gx1},{gy1}"
+        f"{gx0},{gy1} "
+        + " ".join(f"{x},{y}" for x, y in points)
+        + f" {gx1},{gy1}"
     )
 
     lang_colors = [VIOLET, COPPER, EMERALD, BRONZE]
     lang_rows_svg = []
     langs = data["top_langs"][:4]
+    max_pct = max((pct for _, pct in langs), default=1.0) or 1.0
+
     if not langs:
         lang_rows_svg.append(
             f'<text x="456" y="112" fill="{TEXT_MUTED}" font-family="monospace" font-size="12">No public language data available</text>'
@@ -274,103 +275,104 @@ def build_system_hud_svg(data: dict) -> str:
     else:
         for idx, (name, pct) in enumerate(langs):
             y_top = 92 + idx * 38
-            bar_w = max(8.0, min(350.0, (pct / 100.0) * 350.0))
+            rel_ratio = pct / max_pct
+            bar_w = max(14.0, min(360.0, rel_ratio * 360.0))
             color = lang_colors[idx % len(lang_colors)]
             lang_rows_svg.append(
                 f"""  <text x="456" y="{y_top + 11}" fill="{TEXT_PRIMARY}" font-family="monospace" font-size="12">{esc(name)}</text>
-              <text x="816" y="{y_top + 11}" text-anchor="end" fill="{TEXT_MUTED}" font-family="monospace" font-size="11.5">{pct:.1f}%</text>
-              <rect x="456" y="{y_top + 16}" width="360" height="7" rx="3.5" fill="{BG_BAR_TRACK}" />
-              <rect x="456" y="{y_top + 16}" width="{bar_w:.1f}" height="7" rx="3.5" fill="{color}" />"""
+  <text x="816" y="{y_top + 11}" text-anchor="end" fill="{TEXT_MUTED}" font-family="monospace" font-size="11.5">{pct:.1f}%</text>
+  <rect x="456" y="{y_top + 16}" width="360" height="7" rx="3.5" fill="{BG_BAR_TRACK}" />
+  <rect x="456" y="{y_top + 16}" width="{bar_w:.1f}" height="7" rx="3.5" fill="{color}" />"""
             )
 
     langs_block = "\n".join(lang_rows_svg)
     sum_30 = sum(counts_30)
 
     return f"""<svg xmlns="http://www.w3.org/2000/svg" width="860" height="390" viewBox="0 0 860 390" role="img" aria-label="System Telemetry HUD">
-          <defs>
-            <linearGradient id="hudBg" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stop-color="{BG_CANVAS}" />
-              <stop offset="100%" stop-color="{BG_PANEL}" />
-            </linearGradient>
-            <linearGradient id="greenShadow" x1="0%" y1="0%" x2="0%" y2="100%">
-              <stop offset="0%" stop-color="{EMERALD}" stop-opacity="0.30" />
-              <stop offset="75%" stop-color="{EMERALD_SOFT}" stop-opacity="0.08" />
-              <stop offset="100%" stop-color="{EMERALD}" stop-opacity="0.0" />
-            </linearGradient>
-            <linearGradient id="lineStroke" x1="0%" y1="0%" x2="100%" y2="0%">
-              <stop offset="0%" stop-color="{VIOLET}" />
-              <stop offset="50%" stop-color="{EMERALD}" />
-              <stop offset="100%" stop-color="{COPPER}" />
-            </linearGradient>
-          </defs>
-        
-          <!-- Outer Frame -->
-          <rect x="1" y="1" width="858" height="388" rx="10" fill="url(#hudBg)" stroke="{BORDER}" stroke-width="1.5" />
-        
-          <!-- Top HUD Header -->
-          <text x="24" y="28" fill="{VIOLET}" font-family="monospace" font-size="13" font-weight="700">
-            [SYSTEM TELEMETRY HUD // {esc(USERNAME)}]
-          </text>
-        
-          <!-- Top-Left: Streak & Contribution Metrics -->
-          <rect x="24" y="42" width="402" height="242" rx="8" fill="{BG_CANVAS}" stroke="{BORDER}" stroke-width="1" />
-          <text x="40" y="64" fill="{COPPER}" font-family="monospace" font-size="12" font-weight="700">
-            [STREAK & CONTRIBUTION LOGS]
-          </text>
-        
-          <text x="40" y="96" fill="{TEXT_MUTED}" font-family="monospace" font-size="11.5">CURRENT STREAK</text>
-          <text x="40" y="122" fill="{COPPER}" font-family="monospace" font-size="22" font-weight="700">{data["current_streak"]}d</text>
-        
-          <text x="225" y="96" fill="{TEXT_MUTED}" font-family="monospace" font-size="11.5">LONGEST STREAK</text>
-          <text x="225" y="122" fill="{VIOLET}" font-family="monospace" font-size="22" font-weight="700">{data["longest_streak"]}d</text>
-        
-          <line x1="40" y1="140" x2="410" y2="140" stroke="{BORDER}" stroke-width="1" />
-        
-          <text x="40" y="168" fill="{TEXT_MUTED}" font-family="monospace" font-size="11.5">CONTRIBUTIONS (365D, INCL. PRIVATE)</text>
-          <text x="40" y="194" fill="{TEXT_PRIMARY}" font-family="monospace" font-size="20" font-weight="700">{data["total_contributions"]}</text>
-        
-          <text x="225" y="168" fill="{TEXT_MUTED}" font-family="monospace" font-size="11.5">ACTIVE DAYS (365D)</text>
-          <text x="225" y="194" fill="{EMERALD}" font-family="monospace" font-size="20" font-weight="700">{data["active_days"]}d</text>
-        
-          <line x1="40" y1="214" x2="410" y2="214" stroke="{BORDER}" stroke-width="1" stroke-dasharray="3 3" />
-          <text x="40" y="236" fill="{TEXT_MUTED}" font-family="monospace" font-size="11">
-            PUBLIC REPOS: <tspan fill="{TEXT_PRIMARY}">{data["public_repos"]}</tspan>
-            <tspan fill="{BORDER}">  |  </tspan>
-            STARS: <tspan fill="{COPPER}">{data["total_stars"]}</tspan>
-            <tspan fill="{BORDER}">  |  </tspan>
-            30D: <tspan fill="{EMERALD}">{sum_30}</tspan>
-          </text>
-          <text x="40" y="256" fill="{TEXT_MUTED}" font-family="monospace" font-size="10.5">
-            PRIVACY: AGGREGATE COUNTS ONLY (PRIVATE REPO NAMES HIDDEN)
-          </text>
-        
-          <!-- Top-Right: Top Languages Progress Bars -->
-          <rect x="438" y="42" width="398" height="242" rx="8" fill="{BG_CANVAS}" stroke="{BORDER}" stroke-width="1" />
-          <text x="456" y="64" fill="{VIOLET}" font-family="monospace" font-size="12" font-weight="700">
-            [TOP LANGUAGES // PUBLIC REPOS]
-          </text>
-        {langs_block}
-        
-          <!-- Bottom Wide Panel: 30-Day Activity Line Graph with Soft Green Shadow -->
-          <rect x="24" y="294" width="812" height="62" rx="8" fill="{BG_CANVAS}" stroke="{BORDER}" stroke-width="1" />
-          <text x="40" y="311" fill="{EMERALD}" font-family="monospace" font-size="11" font-weight="700">
-            30-DAY ACTIVITY WAVEFORM (PEAK: {max_val}/DAY)
-          </text>
-          <text x="820" y="311" text-anchor="end" fill="{TEXT_MUTED}" font-family="monospace" font-size="10.5">
-            SYNC: {esc(data["synced_utc"])}
-          </text>
-        
-          <g>
-            <polygon points="{area_coords}" fill="url(#greenShadow)" />
-            <polyline fill="none" stroke="url(#lineStroke)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" points="{line_coords}" />
-          </g>
-        
-          <!-- Bottom Footer -->
-          <text x="24" y="375" fill="{VIOLET}" font-family="monospace" font-size="11.5" font-weight="700">
-            [MOHANDSHERIEF82 // TELEMETRY SUBSYSTEM]
-          </text>
-        </svg>
-    """
+  <defs>
+    <linearGradient id="hudBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="{BG_CANVAS}" />
+      <stop offset="100%" stop-color="{BG_PANEL}" />
+    </linearGradient>
+    <linearGradient id="greenShadow" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="{EMERALD}" stop-opacity="0.30" />
+      <stop offset="75%" stop-color="{EMERALD_SOFT}" stop-opacity="0.08" />
+      <stop offset="100%" stop-color="{EMERALD}" stop-opacity="0.0" />
+    </linearGradient>
+    <linearGradient id="lineStroke" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="{VIOLET}" />
+      <stop offset="50%" stop-color="{EMERALD}" />
+      <stop offset="100%" stop-color="{COPPER}" />
+    </linearGradient>
+  </defs>
+
+  <!-- Outer Frame -->
+  <rect x="1" y="1" width="858" height="388" rx="10" fill="url(#hudBg)" stroke="{BORDER}" stroke-width="1.5" />
+
+  <!-- Top HUD Header -->
+  <text x="24" y="28" fill="{VIOLET}" font-family="monospace" font-size="13" font-weight="700">
+    [SYSTEM TELEMETRY HUD // {esc(USERNAME)}]
+  </text>
+
+  <!-- Top-Left: Streak & Contribution Metrics -->
+  <rect x="24" y="42" width="402" height="242" rx="8" fill="{BG_CANVAS}" stroke="{BORDER}" stroke-width="1" />
+  <text x="40" y="64" fill="{COPPER}" font-family="monospace" font-size="12" font-weight="700">
+    [STREAK &amp; CONTRIBUTION LOGS]
+  </text>
+
+  <text x="40" y="96" fill="{TEXT_MUTED}" font-family="monospace" font-size="11.5">CURRENT STREAK</text>
+  <text x="40" y="122" fill="{COPPER}" font-family="monospace" font-size="22" font-weight="700">{data["current_streak"]}d</text>
+
+  <text x="225" y="96" fill="{TEXT_MUTED}" font-family="monospace" font-size="11.5">LONGEST STREAK</text>
+  <text x="225" y="122" fill="{VIOLET}" font-family="monospace" font-size="22" font-weight="700">{data["longest_streak"]}d</text>
+
+  <line x1="40" y1="140" x2="410" y2="140" stroke="{BORDER}" stroke-width="1" />
+
+  <text x="40" y="168" fill="{TEXT_MUTED}" font-family="monospace" font-size="11.5">CONTRIBUTIONS (365D, INCL. PRIVATE)</text>
+  <text x="40" y="194" fill="{TEXT_PRIMARY}" font-family="monospace" font-size="20" font-weight="700">{data["total_contributions"]}</text>
+
+  <text x="225" y="168" fill="{TEXT_MUTED}" font-family="monospace" font-size="11.5">ACTIVE DAYS (365D)</text>
+  <text x="225" y="194" fill="{EMERALD}" font-family="monospace" font-size="20" font-weight="700">{data["active_days"]}d</text>
+
+  <line x1="40" y1="214" x2="410" y2="214" stroke="{BORDER}" stroke-width="1" stroke-dasharray="3 3" />
+  <text x="40" y="236" fill="{TEXT_MUTED}" font-family="monospace" font-size="11">
+    PUBLIC REPOS: <tspan fill="{TEXT_PRIMARY}">{data["public_repos"]}</tspan>
+    <tspan fill="{BORDER}">  |  </tspan>
+    STARS: <tspan fill="{COPPER}">{data["total_stars"]}</tspan>
+    <tspan fill="{BORDER}">  |  </tspan>
+    30D: <tspan fill="{EMERALD}">{sum_30}</tspan>
+  </text>
+  <text x="40" y="256" fill="{TEXT_MUTED}" font-family="monospace" font-size="10.5">
+    PRIVACY: AGGREGATE COUNTS ONLY (PRIVATE REPO NAMES HIDDEN)
+  </text>
+
+  <!-- Top-Right: Top Languages Progress Bars -->
+  <rect x="438" y="42" width="398" height="242" rx="8" fill="{BG_CANVAS}" stroke="{BORDER}" stroke-width="1" />
+  <text x="456" y="64" fill="{VIOLET}" font-family="monospace" font-size="12" font-weight="700">
+    [TOP LANGUAGES // PUBLIC REPOS]
+  </text>
+{langs_block}
+
+  <!-- Bottom Wide Panel: 30-Day Activity Line Graph with Soft Green Shadow -->
+  <rect x="24" y="294" width="812" height="62" rx="8" fill="{BG_CANVAS}" stroke="{BORDER}" stroke-width="1" />
+  <text x="40" y="311" fill="{EMERALD}" font-family="monospace" font-size="11" font-weight="700">
+    30-DAY ACTIVITY WAVEFORM (PEAK: {max_val}/DAY)
+  </text>
+  <text x="820" y="311" text-anchor="end" fill="{TEXT_MUTED}" font-family="monospace" font-size="10.5">
+    SYNC: {esc(data["synced_utc"])}
+  </text>
+
+  <g>
+    <polygon points="{area_coords}" fill="url(#greenShadow)" />
+    <polyline fill="none" stroke="url(#lineStroke)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" points="{line_coords}" />
+  </g>
+
+  <!-- Bottom Footer -->
+  <text x="24" y="375" fill="{VIOLET}" font-family="monospace" font-size="11.5" font-weight="700">
+    [MOHANDSHERIEF82 // TELEMETRY SUBSYSTEM]
+  </text>
+</svg>
+"""
 
 
 def main() -> None:
