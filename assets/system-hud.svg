@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="390" viewBox="0 0 860 390" role="img" aria-label="System Telemetry HUD">
+  <defs>
+    <linearGradient id="hudBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0B1021" />
+      <stop offset="100%" stop-color="#121933" />
+    </linearGradient>
+    <linearGradient id="greenShadow" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#34D399" stop-opacity="0.28" />
+      <stop offset="70%" stop-color="#6EE7B7" stop-opacity="0.08" />
+      <stop offset="100%" stop-color="#34D399" stop-opacity="0.0" />
+    </linearGradient>
+    <linearGradient id="lineStroke" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#A78BFA" />
+      <stop offset="50%" stop-color="#34D399" />
+      <stop offset="100%" stop-color="#D98A4E" />
+    </linearGradient>
+  </defs>
+
+  <!-- Outer Frame -->
+  <rect x="1" y="1" width="858" height="388" rx="10" fill="url(#hudBg)" stroke="#253058" stroke-width="1.5" />
+
+  <!-- Top HUD Header -->
+  <text x="24" y="28" fill="#A78BFA" font-family="'JetBrains Mono', 'Fira Code', monospace" font-size="13" font-weight="700" letter-spacing="1">
+    ┌─ SYSTEM TELEMETRY HUD ────────────────────────────────────────────────────────┐
+  </text>
+
+  <!-- Top-Left: Streak & Contribution Metrics -->
+  <rect x="24" y="42" width="402" height="242" rx="8" fill="#0B1021" stroke="#253058" stroke-width="1" />
+  <text x="40" y="64" fill="#D98A4E" font-family="'JetBrains Mono', 'Fira Code', monospace" font-size="12" font-weight="700">
+    [STREAK & CONTRIBUTION LOGS]
+  </text>
+
+  <text x="40" y="96" fill="#94A0C4" font-family="'JetBrains Mono', 'Fira Code', monospace" font-size="11.5">CURRENT STREAK</text>
+  <text x="40" y="122" fill="#D98A4E" font-family="'JetBrains Mono', 'Fira Code', monospace" font-size="22" font-weight="700">32d</text>
+
+  <text x="225" y="96" fill="#94A0C4" font-family="'JetBrains Mono', 'Fira Code', monospace" font-size="11.5">LONGEST STREAK</text>
+  <text x="225" y="122" fill="#A78BFA" font-family="'JetBrains Mono', 'Fira Code', monospace" font-size="22" font-weight="700">32d</text>
+
+  <line x1="40" y1="140" x2="410" y2="140" stroke="#253058" stroke-width="1" />
+
+  <text x="40" y="168" fill="#94A0C4" font-family="'JetBrains Mono', 'Fira Code', monospace" font-size="11.5">CONTRIBUTIONS (365D, INCL. PRIVATE)</text>
+  <text x="40" y="194" fill="#E8ECF8" font-family="'JetBrains Mono', 'Fira Code', monospace" font-size="20" font-weight="700">1392</text>
+
+  <text x="225" y="168" fill="#94A0C4" font-family="'JetBrains Mono', 'Fira Code', monospace" font-size="11.5">ACTIVE DAYS (365D)</text>
+  <text x="225" y="194" fill="#34D399" font-family="'JetBrains Mono', 'Fira Code', monospace" font-size="20" font-weight="700">199d</text>
+
+  <line x1="40" y1="214" x2="410" y2="214" stroke="#253058" stroke-width="1" stroke-dasharray="3 3" />
+  <text x="40" y="236" fill="#94A0C4" font-family="'JetBrains Mono', 'Fira Code', monospace" font-size="11">
+    PUBLIC REPOS: <tspan fill="#E8ECF8">12</tspan>
+    <tspan fill="#253058">  |  </tspan>
+    STARS: <tspan fill="#D98A4E">1</tspan>
+    <tspan fill="#253058">  |  </tspan>
+    30D: <tspan fill="#34D399">262</tspan>
+  </text>
+  <text x="40" y="256" fill="#94A0C4" font-family="'JetBrains Mono', 'Fira Code', monospace" font-size="10.5">
+    PRIVACY: AGGREGATE COUNTS ONLY (PRIVATE REPO NAMES HIDDEN)
+  </text>
+
+  <!-- Top-Right: Top Languages Progress Bars -->
+  <rect x="438" y="42" width="398" height="242" rx="8" fill="#0B1021" stroke="#253058" stroke-width="1" />
+  <text x="456" y="64" fill="#A78BFA" font-family="'JetBrains Mono', 'Fira Code', monospace" font-size="12" font-weight="700">
+    [TOP LANGUAGES // PUBLIC REPOS]
+  </text>
+      <text x="456" y="109" fill="#E8ECF8" font-family="'JetBrains Mono', 'Fira Code', monospace" font-size="12">Jupyter Notebook</text>
+      <text x="816" y="109" text-anchor="end" fill="#94A0C4" font-family="'JetBrains Mono', 'Fira Code', monospace" font-size="11.5">27.5%</text>
+      <rect x="456" y="114" width="360" height="7" rx="3.5" fill="#1A2342" />
+      <rect x="456" y="114" width="90.7" height="7" rx="3.5" fill="#A78BFA" />
+      <text x="456" y="143" fill="#E8ECF8" font-family="'JetBrains Mono', 'Fira Code', monospace" font-size="12">TypeScript</text>
+      <text x="816" y="143" text-anchor="end" fill="#94A0C4" font-family="'JetBrains Mono', 'Fira Code', monospace" font-size="11.5">25.1%</text>
+      <rect x="456" y="148" width="360" height="7" rx="3.5" fill="#1A2342" />
+      <rect x="456" y="148" width="82.7" height="7" rx="3.5" fill="#D98A4E" />
+      <text x="456" y="177" fill="#E8ECF8" font-family="'JetBrains Mono', 'Fira Code', monospace" font-size="12">Python</text>
+      <text x="816" y="177" text-anchor="end" fill="#94A0C4" font-family="'JetBrains Mono', 'Fira Code', monospace" font-size="11.5">17.8%</text>
+      <rect x="456" y="182" width="360" height="7" rx="3.5" fill="#1A2342" />
+      <rect x="456" y="182" width="58.7" height="7" rx="3.5" fill="#34D399" />
+      <text x="456" y="211" fill="#E8ECF8" font-family="'JetBrains Mono', 'Fira Code', monospace" font-size="12">Java</text>
+      <text x="816" y="211" text-anchor="end" fill="#94A0C4" font-family="'JetBrains Mono', 'Fira Code', monospace" font-size="11.5">14.5%</text>
+      <rect x="456" y="216" width="360" height="7" rx="3.5" fill="#1A2342" />
+      <rect x="456" y="216" width="47.7" height="7" rx="3.5" fill="#B87333" />
+
+  <!-- Bottom Wide Panel: 30-Day Activity Line Graph with Soft Green Shadow -->
+  <rect x="24" y="294" width="812" height="58" rx="8" fill="#0B1021" stroke="#253058" stroke-width="1" />
+  <text x="40" y="313" fill="#34D399" font-family="'JetBrains Mono', 'Fira Code', monospace" font-size="11" font-weight="700">
+    30-DAY ACTIVITY WAVEFORM (PEAK: 28/DAY)
+  </text>
+  <text x="820" y="313" text-anchor="end" fill="#94A0C4" font-family="'JetBrains Mono', 'Fira Code', monospace" font-size="10.5">
+    SYNC: 2026-12-14 10:25 UTC
+  </text>
+
+  <!-- Mini sparkline strip inside bottom panel -->
+  <svg x="40" y="318" width="780" height="28" viewBox="44 96 368 110" preserveAspectRatio="none">
+    <polygon points="44.0,206.0 44.0,154.9 56.7,190.3 69.4,143.1 82.1,166.7 94.8,182.4 107.4,170.6 120.1,178.5 132.8,190.3 145.5,194.2 158.2,202.1 170.9,202.1 183.6,182.4 196.3,96.0 209.0,162.8 221.7,182.4 234.3,178.5 247.0,194.2 259.7,194.2 272.4,154.9 285.1,154.9 297.8,139.2 310.5,186.4 323.2,123.5 335.9,182.4 348.6,202.1 361.2,174.6 373.9,139.2 386.6,182.4 399.3,170.6 412.0,174.6 412.0,206.0" fill="url(#greenShadow)" />
+    <polyline fill="none" stroke="url(#lineStroke)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" points="44.0,154.9 56.7,190.3 69.4,143.1 82.1,166.7 94.8,182.4 107.4,170.6 120.1,178.5 132.8,190.3 145.5,194.2 158.2,202.1 170.9,202.1 183.6,182.4 196.3,96.0 209.0,162.8 221.7,182.4 234.3,178.5 247.0,194.2 259.7,194.2 272.4,154.9 285.1,154.9 297.8,139.2 310.5,186.4 323.2,123.5 335.9,182.4 348.6,202.1 361.2,174.6 373.9,139.2 386.6,182.4 399.3,170.6 412.0,174.6" />
+  </svg>
+
+  <!-- Bottom Frame Border -->
+  <text x="24" y="374" fill="#A78BFA" font-family="'JetBrains Mono', 'Fira Code', monospace" font-size="13" font-weight="700" letter-spacing="1">
+    └────────────────────────────────────────────────────────────────────────────────┘
+  </text>
+</svg>
