@@ -27,7 +27,7 @@
   <!-- Left Panel: Streak, Contributions, Rank & Activity -->
   <rect x="24" y="42" width="402" height="532" rx="8" fill="#0B1021" stroke="#253058" stroke-width="1" />
   <text x="40" y="64" fill="#D98A4E" font-family="monospace" font-size="12" font-weight="700">
-    [STREAK & CONTRIBUTION LOGS]
+    [STREAK &amp; CONTRIBUTION LOGS]
   </text>
 
   <text x="40" y="96" fill="#94A0C4" font-family="monospace" font-size="11.5">CURRENT STREAK</text>
@@ -39,7 +39,7 @@
   <line x1="40" y1="140" x2="410" y2="140" stroke="#253058" stroke-width="1" />
 
   <text x="40" y="168" fill="#94A0C4" font-family="monospace" font-size="11.5">CONTRIBUTIONS</text>
-  <text x="40" y="194" fill="#E8ECF8" font-family="monospace" font-size="20" font-weight="700">1400</text>
+  <text x="40" y="194" fill="#E8ECF8" font-family="monospace" font-size="20" font-weight="700">1401</text>
 
   <text x="225" y="168" fill="#94A0C4" font-family="monospace" font-size="11.5">RANK</text>
   <text x="225" y="194" fill="#D98A4E" font-family="monospace" font-size="20" font-weight="700">A+</text>
@@ -47,7 +47,7 @@
   <line x1="40" y1="214" x2="410" y2="214" stroke="#253058" stroke-width="1" stroke-dasharray="3 3" />
 
   <text x="40" y="238" fill="#94A0C4" font-family="monospace" font-size="11">
-    COMMITS: <tspan fill="#E8ECF8">675</tspan>
+    COMMITS: <tspan fill="#E8ECF8">676</tspan>
     <tspan fill="#253058">  |  </tspan>
     PRS: <tspan fill="#A78BFA">98</tspan>
     <tspan fill="#253058">  |  </tspan>
@@ -61,7 +61,7 @@
     <tspan fill="#253058">  |  </tspan>
     STARS: <tspan fill="#D98A4E">1</tspan>
     <tspan fill="#253058">  |  </tspan>
-    30D: <tspan fill="#E8ECF8">270</tspan>
+    30D: <tspan fill="#E8ECF8">271</tspan>
   </text>
 
   <!-- Right Panel: All Languages Progress Bars -->
@@ -137,8 +137,8 @@
   </text>
 
   <g>
-    <polygon points="44.0,638.0 44.0,625.0 70.6,634.0 97.2,622.0 123.9,628.0 150.5,632.0 177.1,629.0 203.7,631.0 230.3,634.0 257.0,635.0 283.6,637.0 310.2,637.0 336.8,632.0 363.4,610.0 390.1,627.0 416.7,632.0 443.3,631.0 469.9,635.0 496.6,635.0 523.2,625.0 549.8,625.0 576.4,621.0 603.0,633.0 629.7,617.0 656.3,632.0 682.9,637.0 709.5,630.0 736.1,620.0 762.8,632.0 789.4,629.0 816.0,623.0 816.0,638.0" fill="url(#greenShadow)" />
-    <polyline fill="none" stroke="url(#lineStroke)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" points="44.0,625.0 70.6,634.0 97.2,622.0 123.9,628.0 150.5,632.0 177.1,629.0 203.7,631.0 230.3,634.0 257.0,635.0 283.6,637.0 310.2,637.0 336.8,632.0 363.4,610.0 390.1,627.0 416.7,632.0 443.3,631.0 469.9,635.0 496.6,635.0 523.2,625.0 549.8,625.0 576.4,621.0 603.0,633.0 629.7,617.0 656.3,632.0 682.9,637.0 709.5,630.0 736.1,620.0 762.8,632.0 789.4,629.0 816.0,623.0" />
+    <polygon points="44.0,638.0 44.0,625.0 70.6,634.0 97.2,622.0 123.9,628.0 150.5,632.0 177.1,629.0 203.7,631.0 230.3,634.0 257.0,635.0 283.6,637.0 310.2,637.0 336.8,632.0 363.4,610.0 390.1,627.0 416.7,632.0 443.3,631.0 469.9,635.0 496.6,635.0 523.2,625.0 549.8,625.0 576.4,621.0 603.0,633.0 629.7,617.0 656.3,632.0 682.9,637.0 709.5,630.0 736.1,620.0 762.8,632.0 789.4,629.0 816.0,622.0 816.0,638.0" fill="url(#greenShadow)" />
+    <polyline fill="none" stroke="url(#lineStroke)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" points="44.0,625.0 70.6,634.0 97.2,622.0 123.9,628.0 150.5,632.0 177.1,629.0 203.7,631.0 230.3,634.0 257.0,635.0 283.6,637.0 310.2,637.0 336.8,632.0 363.4,610.0 390.1,627.0 416.7,632.0 443.3,631.0 469.9,635.0 496.6,635.0 523.2,625.0 549.8,625.0 576.4,621.0 603.0,633.0 629.7,617.0 656.3,632.0 682.9,637.0 709.5,630.0 736.1,620.0 762.8,632.0 789.4,629.0 816.0,622.0" />
   </g>
 
   <!-- Bottom Footer -->

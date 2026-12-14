@@ -31,7 +31,7 @@
     MOHAND SHERIEF
   </text>
   <text x="832" y="78" text-anchor="end" fill="#94A0C4" font-family="monospace" font-size="12">
-    COMP & SYS ENG // ALEXANDRIA UNIV
+    COMP &amp; SYS ENG // ALEXANDRIA UNIV
   </text>
 
   <!-- Core Pillars -->
@@ -39,7 +39,7 @@
     > LOW LEVEL SYSTEMS  //  SOFTWARE ARCHITECTURE
   </text>
   <text x="28" y="136" fill="#A78BFA" font-family="monospace" font-size="14" font-weight="700">
-    > AI & INFERENCE ENGINEERING  //  SYSTEMS TINKERER
+    > AI &amp; INFERENCE ENGINEERING  //  SYSTEMS TINKERER
   </text>
 
   <!-- Bottom Telemetry Strip -->
@@ -49,6 +49,6 @@
     <tspan fill="#253058">  |  </tspan>
     CRAFT: <tspan fill="#A78BFA">INTENTIONAL CODE</tspan>
     <tspan fill="#253058">  |  </tspan>
-    STATE: <tspan fill="#D98A4E">ALWAYS EXPLORING & BUILDING</tspan>
+    STATE: <tspan fill="#D98A4E">ALWAYS EXPLORING &amp; BUILDING</tspan>
   </text>
 </svg>
