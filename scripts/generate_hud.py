@@ -216,6 +216,7 @@ def fetch_telemetry() -> dict:
         "total_stars": total_stars,
         "all_langs": all_langs,
         "rank": rank,
+        "synced_date": now_utc.date().isoformat(),
     }
 
 
@@ -277,10 +278,25 @@ def build_header_svg() -> str:
 """
 
 
+TOP_N_LANGUAGES = 6
+
+
 def build_system_hud_svg(data: dict) -> str:
     counts_30 = [d["contributionCount"] for d in data["last_30"]]
     max_val = max(max(counts_30), 1)
-    langs = data["all_langs"]
+
+    all_langs = data["all_langs"]
+    total_lang_count = len(all_langs)
+    langs = all_langs[:TOP_N_LANGUAGES]
+    remainder_pct = sum(pct for _, pct in all_langs[TOP_N_LANGUAGES:])
+    if remainder_pct > 0.05:
+        langs = langs + [("Other", remainder_pct)]
+
+    if total_lang_count <= TOP_N_LANGUAGES:
+        langs_header_label = str(total_lang_count)
+    else:
+        langs_header_label = f"TOP {TOP_N_LANGUAGES} OF {total_lang_count}"
+
     row_step = 32
     langs_panel_height = max(248, 52 + max(len(langs), 1) * row_step)
     top_section_bottom = 42 + langs_panel_height
@@ -384,8 +400,6 @@ def build_system_hud_svg(data: dict) -> str:
   <text x="40" y="238" fill="{TEXT_MUTED}" font-family="monospace" font-size="11">
     COMMITS: <tspan fill="{TEXT_PRIMARY}">{data["commits_365"]}</tspan>
     <tspan fill="{BORDER}">  |  </tspan>
-    PRS: <tspan fill="{VIOLET}">{data["total_prs"]}</tspan>
-    <tspan fill="{BORDER}">  |  </tspan>
     ISSUES: <tspan fill="{EMERALD}">{data["total_issues"]}</tspan>
   </text>
 
@@ -394,15 +408,13 @@ def build_system_hud_svg(data: dict) -> str:
     <tspan fill="{BORDER}">  |  </tspan>
     REPOS: <tspan fill="{TEXT_PRIMARY}">{data["public_repos"]}</tspan>
     <tspan fill="{BORDER}">  |  </tspan>
-    STARS: <tspan fill="{COPPER}">{data["total_stars"]}</tspan>
-    <tspan fill="{BORDER}">  |  </tspan>
     30D: <tspan fill="{TEXT_PRIMARY}">{sum_30}</tspan>
   </text>
 
   <!-- Right Panel: All Languages Progress Bars -->
   <rect x="438" y="42" width="398" height="{langs_panel_height}" rx="8" fill="{BG_CANVAS}" stroke="{BORDER}" stroke-width="1" />
   <text x="456" y="64" fill="{VIOLET}" font-family="monospace" font-size="12" font-weight="700">
-    [LANGUAGES BREAKDOWN // {len(langs)}]
+    [LANGUAGES BREAKDOWN // {langs_header_label}]
   </text>
 {langs_block}
 
@@ -419,7 +431,10 @@ def build_system_hud_svg(data: dict) -> str:
 
   <!-- Bottom Footer -->
   <text x="24" y="{footer_y}" fill="{VIOLET}" font-family="monospace" font-size="11.5" font-weight="700">
-    [MOHANDSHERIEF82 // TELEMETRY SUBSYSTEM]
+    [{esc(USERNAME.upper())} // TELEMETRY SUBSYSTEM]
+  </text>
+  <text x="836" y="{footer_y}" text-anchor="end" fill="{TEXT_MUTED}" font-family="monospace" font-size="11">
+    SYNCED: {esc(data["synced_date"])}
   </text>
 </svg>
 """
